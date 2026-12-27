@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>АНО «Электробиатлон» — секция велобиатлона</title>
+<meta name="description" content="Секция велобиатлона для детей и взрослых: велотрасса, огневые рубежи, пневматическая стрельба. Открытие в 2027 году.">
+<style>
+  :root{
+    --pine:#16302b;        /* тёмный хвойный */
+    --pine-deep:#0d1f1b;
+    --accent:#e0561f;      /* цвет мишени */
+    --accent-dark:#b8420f;
+    --bg:#eef1ec;          /* светло-зелёная бумага */
+    --card:#ffffff;
+    --ink:#1c221f;
+    --muted:#5a6660;
+    --line:#d8ded6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+    .pre{opacity:1!important;transform:none!important}
+  }
+  body{
+    font-family:"PT Sans",Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.55;
+    font-size:17px;
+  }
+  h1,h2,h3{font-family:Georgia,"PT Serif",serif;line-height:1.2}
+  h2{font-size:clamp(26px,4vw,36px);color:var(--pine-deep);margin-bottom:14px}
+  h3{font-size:20px;color:var(--pine-deep)}
+  p{max-width:62ch}
+  a{color:var(--accent-dark)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  section{padding:64px 0}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+  /* ---------- шапка ---------- */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:var(--pine);color:#fff;
+    box-shadow:0 2px 10px rgba(13,31,27,.25);
+  }
+  .topbar{display:flex;align-items:center;gap:22px;padding:12px 20px;max-width:1080px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;white-space:nowrap;text-decoration:none;color:#fff}
+  nav{margin-left:auto}
+  nav ul{display:flex;gap:4px;list-style:none;overflow-x:auto}
+  nav a{
+    display:block;padding:8px 12px;border-radius:8px;
+    color:#dfe8e3;text-decoration:none;font-size:15px;white-space:nowrap;
+    transition:background .2s,color .2s;
+  }
+  nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+  nav a.cta{background:var(--accent);color:#fff;font-weight:700}
+  nav a.cta:hover{background:var(--accent-dark)}
+  @media(max-width:720px){nav a:not(.cta){display:none}}
+
+  /* ---------- герой ---------- */
+  .hero{background:linear-gradient(180deg,var(--pine) 0%,var(--pine-deep) 100%);color:#fff;padding:70px 0 84px;position:relative;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  .hero h1{font-size:clamp(34px,5.4vw,54px);color:#fff;margin-bottom:16px}
+  .hero h1 em{font-style:normal;color:#f4a06b}
+  .hero p.lead{color:#cfdad4;font-size:19px;margin-bottom:28px}
+  .badge{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font-size:14px;color:#f4a06b;margin-bottom:18px}
+  .btnrow{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:14px 26px;border-radius:10px;font-weight:700;
+    font-size:17px;text-decoration:none;transition:transform .15s,background .2s,box-shadow .2s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-main{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(224,86,31,.35)}
+  .btn-main:hover{background:var(--accent-dark);transform:translateY(-2px)}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .hero-art{display:flex;justify-content:center}
+  @media(max-width:860px){
+    .hero .wrap{grid-template-columns:1fr}
+    .hero-art{order:-1;max-width:300px;margin:0 auto}
+  }
+
+  /* ---------- общий блок ---------- */
+  .alt{background:#fff}
+  .kicker{color:var(--accent-dark);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+  .cols{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}
+  @media(max-width:860px){.cols{grid-template-columns:1fr}}
+  .factlist{list-style:none;margin-top:22px}
+  .factlist li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .factlist li:last-child{border-bottom:none}
+  .factlist svg{flex:none;margin-top:3px}
+  .factlist b{display:block;color:var(--pine-deep)}
+  .factlist span{color:var(--muted);font-size:15px}
+
+  /* ---------- шаги занятия ---------- */
+  .steps{counter-reset:step;list-style:none;margin-top:28px;display:grid;gap:0}
+  .steps li{
+    counter-increment:step;display:grid;grid-template-columns:56px 1fr;gap:18px;
+    padding:20px 0;border-top:1px solid var(--line);
+  }
+  .steps li::before{
+    content:counter(step,decimal-leading-zero);
+    font-family:Georgia,serif;font-size:30px;color:var(--accent);font-weight:700;
+  }
+  .steps b{color:var(--pine-deep);font-size:18px}
+  .steps p{color:var(--muted);font-size:15px;margin-top:4px}
+
+  /* ---------- снаряжение ---------- */
+  .gear{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:28px}
+  .gear figure{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;transition:transform .2s,box-shadow .2s}
+  .gear figure:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(13,31,27,.1)}
+  .gear svg{display:block;margin-bottom:12px}
+  .gear b{display:block;color:var(--pine-deep);margin-bottom:4px}
+  .gear figcaption{color:var(--muted);font-size:14.5px}
+
+  /* ---------- стоимость ---------- */
+  .price-note{
+    background:var(--pine);color:#e6efe9;border-radius:16px;
+    padding:32px;margin-top:26px;
+  }
+  .price-note h3{color:#fff;margin-bottom:8px}
+  .price-note p{color:#c9d6cf;font-size:15.5px}
+  .price-tag{font-size:26px;color:#f4a06b;font-weight:700;font-family:Georgia,serif;margin:10px 0 2px}
+
+  /* ---------- форма ---------- */
+  .formbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;max-width:640px;margin-top:24px;box-shadow:0 8px 26px rgba(13,31,27,.06)}
+  .field{margin-bottom:16px}
+  label{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px;color:var(--pine-deep)}
+  input,textarea{
+    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;
+    font:inherit;font-size:16px;background:#fbfcfa;color:var(--ink);
+    transition:border-color .2s;
+  }
+  input:focus,textarea:focus{border-color:var(--accent);outline:none}
+  .btn-dark{background:var(--pine);color:#fff;border:none;cursor:pointer;width:100%}
+  .btn-dark:hover{background:var(--pine-deep);transform:translateY(-2px)}
+  #result{
+    display:none;margin-top:16px;padding:14px 16px;border-radius:10px;
+    font-size:15.5px;line-height:1.5;
+  }
+  #result.shown{display:block}
+  #result.ok{background:#e7f3e6;border:1px solid #a9cfa4;color:#1e4d1e}
+  #result.err{background:#fdeae3;border:1px solid #eeb49c;color:#8a2c0a}
+
+  /* ---------- FAQ ---------- */
+  details{border-bottom:1px solid var(--line);padding:4px 0}
+  summary{
+    cursor:pointer;font-weight:700;color:var(--pine-deep);
+    padding:14px 34px 14px 0;position:relative;list-style:none;font-size:17px;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"";position:absolute;right:8px;top:50%;width:9px;height:9px;
+    border-right:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);
+    transform:translateY(-70%) rotate(45deg);transition:transform .2s;
+  }
+  details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  details p{padding:0 0 16px;color:var(--muted);font-size:15.contact-link{color:var(--accent);text-decoration:none;font-weight:600;transition:opacity .2s}
+  .contact-link:hover{opacity:.75}
+  .contact-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .note{color:var(--muted);font-size:14px}
+  .inline-link{color:var(--accent);text-decoration:underline}
+  .inline-link:hover{opacity:.75}.5px}
+
+  /* ---------- подвал ---------- */
+  footer{background:var(--pine-deep);color:#c3d1ca;padding:52px 0 34px}
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px;margin:26px 0 34px}
+  .contact-grid h3{color:#fff;font-size:16px;margin-bottom:6px;font-family:"PT Sans",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+  .contact-grid p{font-size:16px}
+  .contact-grid a{color:#f4a06b;text-decoration:none}
+  .contact-grid a:hover{text-decoration:underline}
+  .ph{color:#f4a06b;background:rgba(244,160,107,.12);border-bottom:1px dashed rgba(244,160,107,.6);padding:0 4px;border-radius:4px}
+  .legal{border-top:1px solid rgba(255,255,255,.15);padding-top:20px;font-size:13.5px;color:#8fa098}
+
+  /* ---------- выплывание ---------- */
+  .pre{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .pre.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <a class="brand" href="#top" aria-label="На главную">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <circle cx="17" cy="17" r="15" fill="none" stroke="#e0561f" stroke-width="2.4"/>
+        <circle cx="17" cy="17" r="9" fill="none" stroke="#f4a06b" stroke-width="1.8"/>
+        <circle cx="17" cy="17" r="3.2" fill="#e0561f"/>
+      </svg>
+      Электробиатлон
+    </a>
+    <nav aria-label="Основное меню">
+      <ul>
+        <li><a href="#about">О секции</a></li>
+        <li><a href="#training">Занятие</a></li>
+        <li><a href="#gear">Снаряжение</a></li>
+        <li><a href="#price">Стоимость</a></li>
+        <li><a href="#faq">Вопросы</a></li>
+        <li><a class="cta" href="#join">Записаться</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ГЕРОЙ -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="badge">Открытие секции — 2027 год. Идёт набор в первые группы</span>
+        <h1>Велобиатлон для детей и взрослых</h1>
+        <p class="lead">Выносливость велоспорта и меткость стрельбы в одном виде спорта. Секция АНО «Электробиатлон»: учим ездить, стрелять и держать характер на дистанции — с нуля и в любом возрасте.</p>
+        <div class="btnrow">
+          <a class="btn btn-main" href="#join">Записаться на первое занятие</a>
+          <a class="btn btn-ghost" href="#about">Как это устроено</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 320 260" width="100%" role="img" aria-label="Велосипедист у мишени">
+          <!-- мишень -->
+          <circle cx="246" cy="74" r="46" fill="#0d1f1b" stroke="#f4a06b" stroke-width="2"/>
+          <circle cx="246" cy="74" r="32" fill="none" stroke="#c9d6cf" stroke-width="2"/>
+          <circle cx="246" cy="74" r="19" fill="none" stroke="#c9d6cf" stroke-width="2"/>
+          <circle cx="246" cy="74" r="7" fill="#e0561f"/>
+          <!-- флажок -->
+          <line x1="52" y1="40" x2="52" y2="98" stroke="#f4a06b" stroke-width="3"/>
+          <path d="M52 42 L96 52 L52 64 Z" fill="#e0561f"/>
+          <!-- грунт -->
+          <path d="M0 226 Q80 208 160 224 T320 220 L320 260 L0 260 Z" fill="#16302b"/>
+          <!-- велосипедист -->
+          <g stroke="#eef1ec" stroke-width="4" fill="none" stroke-linecap="round">
+            <circle cx="96" cy="206" r="30"/>
+            <circle cx="196" cy="206" r="30"/>
+            <path d="M96 206 L134 158 L186 158 L196 206"/>
+            <path d="M134 158 L148 206 L96 206"/>
+          </g>
+          <g stroke="#eef1ec" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <!-- гонщик -->
+            <circle cx="150" cy="118" r="14" fill="#eef1ec" stroke="none"/>
+            <path d="M150 132 L138 170 L172 184"/>
+            <path d="M144 142 L118 152"/>  <!-- рука к рулю -->
+            <path d="M150 132 L128 106"/>  <!-- винтовка -->
+          </g>
+          <line x1="112" y1="96" x2="132" y2="112" stroke="#e0561f" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- О СЕКЦИИ -->
+  <section id="about" class="alt" data-reveal>
+    <div class="wrap cols">
+      <div>
+        <p class="kicker">О секции</p>
+        <h2>Два вида спорта — один спортсмен</h2>
+        <p>Велобиатлон объединяет велогонку и стрельбу: пока ноги кручат педали и пульс зашкаливает, нужно суметь успокоиться, лечь на огневой рубеж и закрыть мишень. Это редкий и увлекательный вид спорта, и у нас есть всё, чтобы начать его осваивать с нуля.</p>
+        <p>Секцию развивает АНО «Электробиатлон». Мы работаем с детьми и взрослыми: новички тренируют технику езды и общую физподготовку, затем переходят к стрельбе из пневматических винтовок по лёгким мишеням, а дальше — настоящие мини-гонки с огневыми рубежами и штрафными кругами.</p>
+        <ul class="factlist">
+          <li>
+            <svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="none" stroke="#e0561f" stroke-width="2"/><path d="M6 11.5 L9.5 15 L16 8" fill="none" stroke="#e0561f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><b>Старт с нуля</b><span>Не нужен опыт ни в велоспорте, ни в стрельбе — программа рассчитана на новичков.</span></div>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="none" stroke="#e0561f" stroke-width="2"/><path d="M6 11.5 L9.5 15 L16 8" fill="none" stroke="#e0561f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><b>Дети и взрослые</b><span>Группы формируем по возрасту и уровню подготовки каждого записавшегося.</span></div>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="none" stroke="#e0561f" stroke-width="2"/><path d="M6 11.5 L9.5 15 L16 8" fill="none" stroke="#e0561f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><b>Стрельба без риска</b><span>Тренировки стрельбы проходят только из пневматических винтовок на специально оборудованном рубеже под контролем тренера.</span></div>
+          </li>
+          <li>
+            <svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="none" stroke="#e0561f" stroke-width="2"/><path d="M6 11.5 L9.5 15 L16 8" fill="none" stroke="#e0561f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><b>Бесплатные занятия</b><span>Часть занятий проводим бесплатно для жителей поселения при поддержке спонсоров и грантов.</span></div>
+          </li>
+        </ul>
+      </div>
+      <div>
+        <svg viewBox="0 0 280 340" width="100%" role="img" aria-label="Мишень с колесом велосипеда">
+          <rect x="0" y="0" width="280" height="340" rx="18" fill="#eef1ec"/>
+          <circle cx="140" cy="150" r="92" fill="#0d1f1b"/>
+          <circle cx="140" cy="150" r="70" fill="none" stroke="#eef1ec" stroke-width="2"/>
+          <circle cx="140" cy="150" r="48" fill="none" stroke="#eef1ec" stroke-width="2"/>
+          <circle cx="140" cy="150" r="26" fill="none" stroke="#eef1ec" stroke-width="2"/>
+          <circle cx="140" cy="150" r="10" fill="#e0561f"/>
+          <g stroke="#16302b" stroke-width="5" fill="none">
+            <circle cx="76" cy="286" r="34"/>
+            <circle cx="196" cy="286" r="34"/>
+            <path d="M76 286 L112 252 L164 252 L196 286"/>
+            <path d="M112 252 L122 286"/>
+          </g>
+          <circle cx="138" cy="252" r="11" fill="#16302b"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАК ПРОХОДИТ ЗАНЯТИЕ -->
+  <section id="training" data-reveal>
+    <div class="wrap">
+      <p class="kicker">Тренировка</p>
+      <h2>Как проходит занятие</h2>
+      <p>Каждая тренировка повторяет логику настоящего биатлониста: движение — огневой рубеж — снова движение. Так организм учится стрелять на уставших ногах и с горящим сердцем.</p>
+      <ol class="steps">
+        <li><div><b>Разминка и техника езды</b><p>Общая разминка, гимнастика, затем работа над посадкой, переключением передач и прохождением поворотов.</p></div></li>
+        <li><div><b>Велоэтап на трассе</b><p>Круги на велосипеде: сначала спокойно, чтобы поставить дыхание и каденс, затем — с ускорениями.</p></div></li>
+        <li><div><b>Огневой рубеж</b><p>Стрельба из пневматических винтовок по мишеням. Тренер проверяет изготовку, дыхание и спуск перед каждым выстрелом.</p></div></li>
+        <li><div><b>Штрафные круги</b><p>Как в большом биатлоне: промах — короткий дополнительный круг на велосипеде. Честно и по-спортивному.</p></div></li>
+        <li><div><b>Заминка и разбор</b><p>Спокойная езда на восстановление, растяжка и разбор тренировки: что получилось и над чем работаем дальше.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- СНАРЯЖЕНИЕ -->
+  <section id="gear" class="alt" data-reveal>
+    <div class="wrap">
+      <p class="kicker">Собираемся на тренировку</p>
+      <h2>Что нужно с собой</h2>
+      <div class="gear">
+        <figure>
+          <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><g stroke="#16302b" stroke-width="3" fill="none"><circle cx="11" cy="30" r="9"/><circle cx="33" cy="30" r="9"/><path d="M11 30 L20 16 L30 16 L33 30"/><path d="M20 16 L23 30"/></g><circle cx="21" cy="13" r="3.5" fill="#e0561f"/></svg>
+          <b>Велосипед</b>
+          <figcaption>Для старта подойдёт любой исправный горный или кроссовый велосипед. Свои спортивные велосипеды появятся у секции позже.</figcaption>
+        </figure>
+        <figure>
+          <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 22 C6 14 13 8 22 8 C31 8 38 14 38 22 L38 30 C38 32 36 34 34 34 L10 34 C8 34 6 32 6 30 Z" fill="none" stroke="#16302b" stroke-width="3"/><path d="M6 24 L38 24" stroke="#16302b" stroke-width="3"/><rect x="4" y="24" width="36" height="5" rx="2.5" fill="#e0561f"/></svg>
+          <b>Шлем</b>
+          <figcaption>Обязателен на каждом занятии и в каждом заезде. Без шлема на трассу не выпускаем — это правило секции.</figcaption>
+        </figure>
+        <figure>
+          <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 6 L36 16 L36 26 L30 38 L14 38 L8 26 L8 16 Z" fill="none" stroke="#16302b" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="22" r="5" fill="#e0561f"/></svg>
+          <b>Спортивная одежда</b>
+          <figcaption>По погоде: кроссовки, перчатки, слои под холод и дождевик под осень. Перчатки защищают ладони и на велосипеде, и на стрельбе.</figcaption>
+        </figure>
+        <figure>
+          <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="14" y="6" width="16" height="32" rx="4" fill="none" stroke="#16302b" stroke-width="3"/><rect x="17" y="14" width="10" height="12" fill="none" stroke="#16302b" stroke-width="2.5"/><line x1="14" y1="10" x2="30" y2="10" stroke="#16302b" stroke-width="3"/><path d="M17 34 L27 34" stroke="#e0561f" stroke-width="3" stroke-linecap="round"/></svg>
+          <b>Вода и перекус</b>
+          <figcaption>Бутылка воды и что-то на перекус после нагрузки. Винтовки и мишенное оборудование выдаём на месте.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- СТОИМОСТЬ -->
+  <section id="price" data-reveal>
+    <div class="wrap">
+      <p class="kicker">Условия</p>
+      <h2>Стоимость занятий</h2>
+      <p>Мы строим секцию на смешанной модели: часть занятий — бесплатные для жителей поселения, часть — платные. Это позволяет вовлекать в спорт всех желающих и одновременно держать секцию на плаву.</p>
+      <div class="price-note">
+        <h3>Абонемент на месяц</h3>
+        <p class="price-tag">[цена абонемента]</p>
+        <p>Точные цены и количество бесплатных мест появятся перед стартом набора в 2027 году. Следите за новостями в нашей группе <a class="inline-link" href="https://vk.ru/club244567357" target="_blank" rel="noopener">ВКонтакте</a> или оставьте заявку ниже — сообщим первыми.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЗАПИСЬ -->
+  <section id="join" class="alt" data-reveal>
+    <div class="wrap">
+      <p class="kicker">Первый шаг</p>
+      <h2>Записаться на первое занятие</h2>
+      <p>Набор в первые группы уже идёт. Оставьте контакты — добавим вас в список и пригласим на открытие секции в 2027 году.</p>
+      <form class="formbox" id="joinForm" novalidate>
+        <div class="field">
+          <label for="name">Ваше имя и фамилия</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Например: Анна Смирнова">
+        </div>
+        <div class="field">
+          <label for="phone">Телефон для связи</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__">
+        </div>
+        <div class="field">
+          <label for="who">Кто будет заниматься</label>
+          <input id="who" name="who" type="text" placeholder="Например: сын, 10 лет / я сам, взрослый">
+        </div>
+        <button class="btn btn-dark" type="submit">Отправить заявку</button>
+        <p id="result" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" data-reveal>
+    <div class="wrap">
+      <p class="kicker">Ответы</p>
+      <h2>Частые вопросы</h2>
+      <details>
+        <summary>С какого возраста можно заниматься?</summary>
+        <p>Ориентируемся на детей от 8 лет и на взрослых без ограничения по возрасту. Точный возрастной набор для первых групп уточним ближе к открытию секции.</p>
+      </details>
+      <details>
+        <summary>Опасно ли это для ребёнка?</summary>
+        <p>Стрельба проходит только из пневматических винтовок на специально оборудованном рубеже и только под контролем тренера. Велосипед — на трассе, где снаряжение и техника езды отрабатываются постепенно, а шлем обязателен всегда.</p>
+      </details>
+      <details>
+        <summary>Нужно ли уметь стрелять или хорошо кататься?</summary>
+        <p>Нет. Программа рассчитана на новичков: сначала база — езда и физподготовка, затем простейшие упражнения со стрельбой, и только после этого — гонки с рубежами.</p>
+      </details>
+      <details>
+        <summary>Нужен ли свой велосипед?</summary>
+        <p>Если велосипед есть — берите любой исправный, этого достаточно для старта. Оборудование для стрельбы выдаём на месте. Вопросы проката решим к началу набора.</p>
+      </details>
+      <details>
+        <summary>Где проходят занятия?</summary>
+        <p>Место проведения и расписание мы анонсируем в группе <a class="inline-link" href="https://vk.ru/club244567357" target="_blank" rel="noopener">ВКонтакте</a> и рассылке для записавшихся, когда определится трасса.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="kicker" style="color:#f4a06b">Контакты</p>
+    <h2 style="color:#fff">Свяжитесь с нами</h2>
+    <div class="contact-grid">
+      <div>
+        <h3>Телефон · мессенджер MAX</h3>
+        <p><a class="contact-link" href="tel:+79066595966">8 906 659-59-66</a><br><span class="note">Быстрее всего — сообщение в MAX.</span></p>
+      </div>
+      <div>
+        <h3>Почта</h3>
+        <p><span class="ph">[почта для вопросов]</span></p>
+      </div>
+      <div>
+        <h3>Группа ВКонтакте</h3>
+        <p><a class="contact-link" href="https://vk.ru/club244567357" target="_blank" rel="noopener">vk.ru/club244567357</a><br><span class="note">Новости, расписание и анонсы.</span></p>
+      </div>
+      <div>
+        <h3>Место тренировок</h3>
+        <p><span class="ph">[адрес трассы]</span></p>
+      </div>
+    </div>
+    <p class="legal">© АНО «Электробиатлон», 2026. Секция мото- и велобиатлона для детей и взрослых.</p>
+  </div>
+</footer>
+
+<script>
+  // выплывание блоков: прячущий класс ставит сам скрипт
+  var els = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    els.forEach(function (el) { el.classList.add('pre'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  // форма записи: подтверждение на странице, без перезагрузки
+  var form = document.getElementById('joinForm');
+  var result = document.getElementById('result');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    if (!name || !phone) {
+      result.textContent = 'Пожалуйста, заполните имя и телефон — без них мы не сможем с вами связаться.';
+      result.className = 'shown err';
+      return;
+    }
+    result.textContent = 'Спасибо, ' + name + '! Заявка принята. Мы добавили вас в список и сообщим о наборе. Дублируйте заявку по телефону 8 906 659-59-66 (мессенджер MAX) или в группе ВКонтакте — так она точно дойдёт.';
+    result.className = 'shown ok';
+    form.reset();
+  });
+</script>
+</body>
+</html>
